@@ -98,7 +98,7 @@ I eventually decided to add a simple frontend using Streamlit, making it easier 
 
 Again, for future reference, here's how I run it on the Pi.
 
-```bash
+```
 cd ~/Documents/GitHub/fabioscagliola/Bonnie/frontend
 python3 -m venv .venv
 .venv/bin/pip install -r requirements.txt
@@ -106,4 +106,19 @@ python3 -m venv .venv
 ```
 
 I can now open http://192.168.1.80:8501 from any device on my local network and tell Bonnie what to display.
+
+## Quote of the day
+
+Then I thought it would be nice to wake up to a new quote every morning.
+
+After exploring a few alternatives, I settled on [Wikiquote](https://en.wikiquote.org) and wrote a small Python script that retrieves the quote of the day, extracts the quote and its author using [mwparserfromhell](https://github.com/earwig/mwparserfromhell), and sends them to Bonnie to be displayed as scrolling text.
+
+```
+cd ~/Documents/GitHub/fabioscagliola/Bonnie/quote_of_the_day
+python3 -m venv .venv
+.venv/bin/pip install -r requirements.txt
+.venv/bin/python quote_of_the_day.py
+```
+
+I scheduled the script with cron to run every morning at 6:00 CET so the quote is already scrolling when I wake up.
 

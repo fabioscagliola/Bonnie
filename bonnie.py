@@ -1,5 +1,7 @@
 import atexit
 import fastapi
+import io
+import PIL.Image
 import pydantic
 import subprocess
 import threading
@@ -74,6 +76,39 @@ def text_scroller(incoming: Incoming) -> fastapi.Response:
 
     return fastapi.Response(status_code=200)
 
+@bonnie.post("/led-image-viewer")
+def led_image_viewer(
+    incoming: bytes = fastapi.Body(..., media_type="image/png"),
+) -> fastapi.Response:
+    global proc
+
+    try:
+        with PIL.Image.open(io.BytesIO(incoming)) as image:
+            if image.format != "PNG" or image.size != (256, 32):
+                raise ValueError
+            image = image.convert("RGB")
+    except (OSError, ValueError, PIL.Image.DecompressionBombError):
+        raise fastapi.HTTPException(status_code=400, detail="What image?!")
+
+    command = [
+        "./utils/led-image-viewer",
+        "--led-chain=4",
+        "--led-cols=64",
+        "--led-gpio-mapping=adafruit-hat",
+        "--led-rows=32",
+        "-f",
+        "bonnie.png",
+    ]
+
+    with lock:
+        stop()
+        try:
+            image.save(f"{PATH}/bonnie.png")
+            proc = subprocess.Popen(command, cwd=PATH)
+        except OSError as e:
+            raise fastapi.HTTPException(status_code=500, detail=str(e))
+
+    return fastapi.Response(status_code=200)
 
 @bonnie.post("/clear")
 def clear() -> fastapi.Response:

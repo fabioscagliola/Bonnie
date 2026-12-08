@@ -21,8 +21,8 @@ I started by playing around with [rpi-rgb-led-matrix](https://github.com/hzeller
 For future reference, here are the commands I used to clone and compile it on the Pi.
 
 ```
-mkdir -p Documents/GitHub/hzeller
-cd Documents/GitHub/hzeller/
+mkdir -p ~/Documents/GitHub/hzeller
+cd ~/Documents/GitHub/hzeller/
 git clone https://github.com/hzeller/rpi-rgb-led-matrix.git
 cd rpi-rgb-led-matrix/
 make -C examples-api-use
@@ -67,8 +67,8 @@ Again, for future reference, these are the commands I used to run it on the Pi.
 
 ```
 cd ~
-mkdir -p Documents/GitHub/fabioscagliola
-cd Documents/GitHub/fabioscagliola/
+mkdir -p ~/Documents/GitHub/fabioscagliola
+cd ~/Documents/GitHub/fabioscagliola/
 git clone https://github.com/fabioscagliola/Bonnie.git
 cd Bonnie
 python3 -m venv .venv
@@ -122,3 +122,37 @@ python3 -m venv .venv
 
 I scheduled the script with cron to run every morning at 6:00 CET so the quote is already scrolling when I wake up.
 
+
+
+
+
+
+
+
+
+
+sudo apt-get update
+sudo apt-get install libgraphicsmagick++-dev libwebp-dev -y
+cd ~/Documents/GitHub/hzeller/rpi-rgb-led-matrix/
+make -C utils led-image-viewer
+
+
+
+~/Documents/GitHub/hzeller/rpi-rgb-led-matrix/utils/led-image-viewer \
+  --led-chain=4 \
+  --led-cols=64 \
+  --led-gpio-mapping=adafruit-hat \
+  --led-rows=32 \
+  -f -w5  assets/01-christmas-trees.png assets/02-santa-and-reindeer.png assets/03-snowmen.png assets/04-christmas-ornaments.png
+
+
+
+curl 'http://192.168.1.80:65535/led-image-viewer' \
+--header 'Content-Type: image/png' \
+--data-binary @/home/fabio//Documents/01-christmas-trees.png
+
+
+
+cd ~/Documents/GitHub/fabioscagliola/Bonnie
+python3 -m venv .venv
+.venv/bin/pip install -r requirements.txt

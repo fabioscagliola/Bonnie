@@ -40,7 +40,7 @@ text = f'{" ".join(quote.split())} — {" ".join(author.split())}'
 print(text)
 
 response = requests.post(
-    "http://localhost:65535/text-scroller",
+    "http://localhost:65535/qotd/update",
     json={
         "text": text,
         "disable_scrolling": False,

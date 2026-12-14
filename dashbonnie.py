@@ -1,3 +1,4 @@
+
 import datetime
 import io
 import PIL.Image
@@ -6,7 +7,7 @@ import PIL.ImageFont
 import requests
 
 
-URL = "http://localhost:65535/led-image-viewer"
+URL = "http://localhost:65535/dash/update"
 
 WIDTH = 256
 HEIGHT = 32
@@ -78,25 +79,15 @@ for y, row in enumerate(heart):
                 fill=MAGENTA,
             )
 
-# Save the original image
-image.save("dashboard.png")
-
-# Save the enlarged preview
-image.resize(
-    (WIDTH * 4, HEIGHT * 4),
-    PIL.Image.Resampling.NEAREST,
-).save("dashboard-preview.png")
-
 # Send the image to Bonnie
-buffer = io.BytesIO()
-image.save(buffer, format="PNG")
+with io.BytesIO() as buffer:
+    image.save(buffer, format="PNG")
 
-response = requests.post(
-    URL,
-    headers={"Content-Type": "image/png"},
-    data=buffer.getvalue(),
-    timeout=10,
-)
+    response = requests.post(
+        URL,
+        headers={"Content-Type": "image/png"},
+        data=buffer.getvalue(),
+        timeout=10,
+    )
 
-response.raise_for_status()
-
+    response.raise_for_status()

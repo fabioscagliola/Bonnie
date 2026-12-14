@@ -143,8 +143,15 @@ make -C utils led-image-viewer
   --led-cols=64 \
   --led-gpio-mapping=adafruit-hat \
   --led-rows=32 \
-  -f -w5  assets/01-christmas-trees.png assets/02-santa-and-reindeer.png assets/03-snowmen.png assets/04-christmas-ornaments.png
+  -f -w5  assets/xmas01.png assets/xmas02.png assets/xmas03.png assets/xmas04.png
 
+
+~/Documents/GitHub/hzeller/rpi-rgb-led-matrix/utils/led-image-viewer \
+  --led-chain=4 \
+  --led-cols=64 \
+  --led-gpio-mapping=adafruit-hat \
+  --led-rows=32 \
+  -f dashboard.png
 
 
 curl 'http://192.168.1.80:65535/led-image-viewer' \
